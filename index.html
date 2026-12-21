@@ -838,7 +838,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttrib
   // At the end the dot of the i drops in and winks exactly the way the smile's eye did. Nothing jitters.
   const eyes=$$('.is-eye'),eyeR=$('.is-eye-r'),wink=$('.is-wink'),mouth=$('.is-mouth'),smile=$('.intro-smile'),
         stage=$('.intro-stage'),name=$('.intro-name'),letters=$$('.nl'),dot=$('.i-dot'),iWink=$('.i-wink');
-  const START={x:34.5,y:114.5},OFF=385.5,STEP=.11;
+  const START={x:34.5,y:114.5},OFF=385.5,STEP=.085;
   gsap.set(eyes,{scale:0,transformOrigin:'50% 50%'});
   gsap.set(mouth,{drawSVG:'50% 50%'});
   gsap.set(wink,{scaleX:0,transformOrigin:'50% 50%'});
@@ -851,29 +851,33 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttrib
     .to(mouth,{drawSVG:'0% 100%',duration:.65,ease:'power3.out'},.15)
     .to(smile,{scaleX:1.12,svgOrigin:'475 160',duration:1.25,ease:'sine.inOut'},.55)
     .to(smile,{y:-5,duration:1.25,ease:'sine.inOut'},.55)
-    .add('wink',1.0)
-    .to(eyeR,{scaleY:0,duration:.12,ease:'power2.in'},'wink')
-    .to(wink,{opacity:1,scaleX:1,duration:.14,ease:'power2.out'},'wink+=.08')
-    .to(smile,{rotation:-4,svgOrigin:'475 160',duration:.3,ease:'sine.inOut'},'wink')
-    .to(wink,{opacity:0,scaleX:0,duration:.12,ease:'power2.in'},'wink+=.42')
-    .to(eyeR,{scaleY:1,duration:.2,ease:'back.out(2)'},'wink+=.5')
-    .to(smile,{rotation:0,svgOrigin:'475 160',duration:.35,ease:'sine.inOut'},'wink+=.45')
-    .to(eyes,{scale:0,duration:.28,stagger:.05,ease:'back.in(2)'},1.85)
-    .call(jump,null,2.1);
+    // no wink here: the smile just appears and widens; the only wink is the i-dot at the very end
+    .to(eyes,{scale:0,duration:.28,stagger:.05,ease:'back.in(2)'},1.55)
+    .call(jump,null,1.75);
 
   function jump(){
-    const p0=mouth.getPointAtLength(0),m=stage.getCTM().inverse().multiply(mouth.getCTM()),le=new DOMPoint(p0.x,p0.y).matrixTransform(m);
-    const cx=+gsap.getProperty(smile,'x'),cy=+gsap.getProperty(smile,'y'),dx=START.x+OFF-le.x,dy=START.y-le.y;
-    const j=gsap.timeline({onComplete:introFinished});
-    // the smile line squashes, jumps up in an arc gathering into its end, and lands on the start of the M
-    j.to(smile,{scaleY:.7,scaleX:1.2,svgOrigin:'391 168',duration:.14,ease:'power2.out'})
-     .add('air')
-     .to(smile,{motionPath:{path:[{x:cx,y:cy},{x:cx+dx*.5,y:cy+Math.min(dy,0)-110},{x:cx+dx,y:cy+dy}],curviness:1.25},duration:.5,ease:'power1.inOut'},'air')
-     .to(smile,{scaleX:.9,scaleY:1.15,svgOrigin:'391 168',duration:.25,ease:'power2.out'},'air')
-     .to(smile,{scaleX:1,scaleY:1,svgOrigin:'391 168',duration:.25,ease:'power2.in'},'air+=.25')
-     .to(mouth,{drawSVG:'0% 0%',duration:.5,ease:'power2.in'},'air')
-     .set(smile,{opacity:0},'air+=.5')
-     .add('write','air+=.46');
+    // the smile line, exactly where it is on screen now, as points in the drawing's coordinates
+    const m=stage.getCTM().inverse().multiply(mouth.getCTM()),ML=mouth.getTotalLength(),pts=[];
+    for(let i=0;i<=24;i++){const p=mouth.getPointAtLength(ML*i/24);pts.push(new DOMPoint(p.x,p.y).matrixTransform(m))}
+    const R=pts[24],S={x:START.x+OFF,y:START.y},f=v=>v.toFixed(1);
+    // one continuous line: the smile, then from its end straight up, turning over the top, and down onto the M
+    const d=`M${f(pts[0].x)} ${f(pts[0].y)}`+pts.slice(1).map(p=>`L${f(p.x)} ${f(p.y)}`).join('')+
+      `C${f(R.x+16)} ${f(R.y-45)} ${f(R.x+26)} ${f(R.y-118)} ${f(R.x+4)} ${f(R.y-140)}`+
+      `C${f(R.x-18)} ${f(R.y-162)} ${f(R.x-62)} ${f(R.y-132)} ${f(R.x-58)} ${f(R.y-96)}`+
+      `C${f(R.x-54)} ${f(R.y-62)} ${f(S.x+70)} ${f(S.y-26)} ${f(S.x)} ${f(S.y)}`;
+    const snake=document.createElementNS('http://www.w3.org/2000/svg','path');
+    snake.setAttribute('d',d);snake.setAttribute('fill','none');snake.setAttribute('stroke','#FF5400');
+    snake.setAttribute('stroke-width','15');snake.setAttribute('stroke-linecap','round');snake.setAttribute('stroke-linejoin','round');
+    stage.appendChild(snake);
+    const L=snake.getTotalLength(),seg=Math.min(ML*1.12,L*.35);
+    gsap.set(snake,{drawSVG:`0 ${seg}`});gsap.set(smile,{opacity:0});
+    const j=gsap.timeline({onComplete:introFinished}),RUN=.8;
+    // the line travels along itself: head forward, tail following, same length as the smile
+    j.to(snake,{drawSVG:`${L-seg} ${L}`,duration:RUN,ease:'power1.inOut'})
+     .add('write',RUN-.04)
+    // when the head reaches the M, the tail is pulled in as the writing takes over
+     .to(snake,{drawSVG:`${L} ${L}`,duration:.22,ease:'power2.in'},'write')
+     .set(snake,{opacity:0},'write+=.22');
     // letter by letter: drawn fast, and each one jumps like the smile did (rise + stretch, then land + squash)
     letters.forEach((g,k)=>{
       const b=g.getBBox(),t='write+='+(k*STEP);
@@ -892,14 +896,13 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttrib
      .fromTo(dot,{y:-80,scale:.9},{keyframes:[
         {y:0,scaleY:.7,scaleX:1.25,duration:.22,ease:'power2.in'},
         {scaleY:1,scaleX:1,duration:.32,ease:'back.out(3)'}],immediateRender:false},'dot')
-     .add('dwink','dot+=.7')
+     // the wink: nothing else moves, only the dot closes into a short line and opens again, like an eye
+     .add('dwink','dot+=.75')
      .to(dot,{scaleY:0,duration:.12,ease:'power2.in'},'dwink')
      .to(iWink,{opacity:1,scaleX:1,duration:.14,ease:'power2.out'},'dwink+=.08')
-     .to(stage,{rotation:-3,svgOrigin:'500 150',duration:.3,ease:'sine.inOut'},'dwink')
      .to(iWink,{opacity:0,scaleX:0,duration:.12,ease:'power2.in'},'dwink+=.42')
      .to(dot,{scaleY:1,duration:.2,ease:'back.out(2)'},'dwink+=.5')
-     .to(stage,{rotation:0,svgOrigin:'500 150',duration:.35,ease:'sine.inOut'},'dwink+=.45')
-     .to({}, {duration:.3});
+     .to({}, {duration:.35});
   }
   let introFinished=()=>{};
   tl.play();
