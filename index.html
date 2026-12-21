@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://m715a.github.io/">
 <meta property="og:image" content="https://m715a.github.io/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohammed Ali","alternateName":"محمد علي","url":"https://m715a.github.io/","image":"https://m715a.github.io/og.jpg","jobTitle":"Video Editor & Vibe Coder","description":"Video editor and vibe coder: edits, reels, ads, motion graphics, color grading and websites built with AI.","address":{"@type":"PostalAddress","addressLocality":"Baghdad","addressCountry":"IQ"},"knowsAbout":["Video editing","Motion graphics","Color grading","Sound design","Vibe coding","Web design"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohammed Ali","alternateName":"محمد علي","url":"https://m715a.github.io/","image":"https://m715a.github.io/og.jpg","jobTitle":"Video Editor & Vibe Coder","description":"Video editor and vibe coder: edits, reels, ads, motion graphics, color grading and websites built with AI.","address":{"@type":"PostalAddress","addressLocality":"Baghdad","addressCountry":"IQ"},"email":"mailto:mo4449328@gmail.com","telephone":"0772887776","sameAs":["https://instagram.com/m715c"],"knowsAbout":["Video editing","Motion graphics","Color grading","Sound design","Vibe coding","Web design"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Darker+Grotesque:wght@700;800;900&family=Inter+Tight:wght@400;500;600&family=Quicksand:wght@500&display=swap" rel="stylesheet">
@@ -102,18 +102,26 @@ img,svg{display:block}
 /* ---------------- showcase marquee ---------------- */
 .showcase{overflow:hidden;padding:2vh 0 16vh}
 .show-track{display:flex;gap:16px;width:max-content;will-change:transform}
-.show-slide{flex:none;width:30vw;min-width:260px;aspect-ratio:1.33;border-radius:18px;overflow:hidden}
+.show-slide{flex:none;width:17vw;min-width:150px;aspect-ratio:.8;border-radius:18px;overflow:hidden;background:#e9d9cf}
 .show-slide img{width:100%;height:100%;object-fit:cover}
 
 /* ---------------- projects ---------------- */
 .sec-head{display:grid;grid-template-columns:1fr 2fr;align-items:start;padding:0 var(--g);margin-bottom:7vh}
 .sec-head h2{font-size:clamp(64px,7vw,104px)}
 .projects{padding-bottom:6vh}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 20px;padding:0 var(--g)}
-.clip{will-change:clip-path}
+/* vertical reels: 4 per row on desktop, the last row centred */
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 20px;padding:0 var(--g)}
+.clip{will-change:clip-path;width:calc((100% - 60px)/4)}
 .card{display:block}
-.card-img{position:relative;aspect-ratio:.72;border-radius:18px;overflow:hidden;background:#e9d9cf}
-.card-img>img{width:100%;height:100%;object-fit:cover}
+.card-img{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#e9d9cf}
+.card-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card-play{position:absolute;left:14px;bottom:14px;z-index:1;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);display:grid;place-items:center;transition:background .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.card-play svg{width:16px;height:16px;fill:#fff}
+.card:hover .card-play{background:var(--accent);transform:scale(1.12)}
+.vbox{position:fixed;inset:0;z-index:180;display:none;place-items:center;background:rgba(10,6,4,.86);padding:60px 16px 24px}
+.vbox.on{display:grid}
+.vbox-v{height:calc(100svh - 90px);width:auto;max-width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;object-fit:contain}
+.vbox-x{position:absolute;right:var(--g);top:14px;height:34px;padding:0 16px;border-radius:999px;background:var(--cream);color:#000;font-size:13px;font-weight:500}
 .card-img svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .card-fg path{fill:none;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round}
 .card-meta{display:flex;align-items:center;gap:12px;padding:14px 2px}
@@ -214,7 +222,7 @@ footer{position:relative;background:var(--accent);color:var(--cream);overflow:hi
   .hours{display:none}
   .sec-head,.faq,.f-top,.f-mid,.contact-in{grid-template-columns:1fr}
   .sec-head{row-gap:14px;margin-bottom:5vh}
-  .grid{grid-template-columns:1fr 1fr}
+  .clip{width:calc((100% - 40px)/3)}
   .svc-para{display:none}
   .c-img{display:none}.c-left{padding-left:0;margin-top:16vh}.c-right{margin-top:5vh}
   .faq{row-gap:5vh;min-height:0}.faq-list{padding-top:0}.faq-art{margin-top:5vh;width:min(420px,90%)}
@@ -252,11 +260,16 @@ footer{position:relative;background:var(--accent);color:var(--cream);overflow:hi
   .about-pill:nth-of-type(2){left:0!important;top:44%!important}
   .about-pill:nth-of-type(3){left:40%!important;top:94%!important}
   .showcase{padding:0 0 10vh}
-  .show-slide{width:72vw;min-width:0;border-radius:14px}
+  .show-slide{width:40vw;min-width:0;border-radius:14px}
   .sec-head{padding:0 16px}
   .sec-head h2{font-size:17vw}
-  .grid{grid-template-columns:1fr;padding:0 16px;gap:22px}
-  .card-img{aspect-ratio:.8}
+  .grid{padding:0 12px;gap:18px 10px}
+  .clip{width:calc((100% - 10px)/2)}
+  .card-meta{gap:8px;padding:10px 0}.card-ico{width:28px;height:28px;font-size:14px;border-radius:8px}
+  .card-meta h3{font-size:15px}.card-meta small{font-size:9px}.card-arrow{width:26px;height:26px}
+  .card-play{width:32px;height:32px;left:10px;bottom:10px}.card-play svg{width:13px;height:13px}
+  .vbox{padding:56px 10px 16px}.vbox-v{width:auto;max-width:100%;height:auto;max-height:calc(100svh - 80px)}
+
   .p-end{padding:12vh 16px 8vh}
   .p-end h2{font-size:10.6vw}
   .p-end .pill:nth-of-type(1){left:50%!important;top:9vh!important}
@@ -387,11 +400,11 @@ footer{position:relative;background:var(--accent);color:var(--cream);overflow:hi
   <div class="sec-head"><div class="eyebrow">Featured projects</div><h2 class="caps js-lines">Selected<br>works</h2></div>
   <div class="grid"></div>
   <div class="p-end">
-    <h2 class="caps">I could keep editing,<br>but there's a whole<br>page for that.</h2>
-    <div class="pill" style="left:43%;top:24%;rotate:-5deg"><span class="pt">The plot thickens</span></div>
-    <div class="pill" style="left:60%;top:47%;rotate:-3deg"><span class="pt">There's more</span></div>
-    <div class="pill" style="left:31%;top:66%;rotate:-2deg"><span class="pt">Very convenient</span></div>
-    <a class="cta" href="#works" style="height:44px;padding-left:20px;font-size:14px"><span class="cta-text">All projects</span><span class="cta-arrow"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 8.5 8.5 1.5M3 1.3l5.5.2.2 5.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-fill"></span></a>
+    <h2 class="caps">Want to see websites,<br>apps or more videos?<br>Let's talk.</h2>
+    <div class="pill" style="left:43%;top:24%;rotate:-5deg"><span class="pt">Websites</span></div>
+    <div class="pill" style="left:60%;top:47%;rotate:-3deg"><span class="pt">Apps</span></div>
+    <div class="pill" style="left:31%;top:66%;rotate:-2deg"><span class="pt">More reels</span></div>
+    <a class="cta" href="#" data-contact style="height:44px;padding-left:20px;font-size:14px"><span class="cta-text">Contact me</span><span class="cta-arrow"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 8.5 8.5 1.5M3 1.3l5.5.2.2 5.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-fill"></span></a>
   </div>
 </section>
 
@@ -439,10 +452,10 @@ footer{position:relative;background:var(--accent);color:var(--cream);overflow:hi
     <div><h2 class="f-heading">Okay, that's<br>enough<br>website</h2>
       <a class="cta" href="#" data-contact><span class="cta-text">Let's Talk</span><span class="cta-arrow"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 8.5 8.5 1.5M3 1.3l5.5.2.2 5.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-fill"></span></a></div>
     <div class="f-col"><small>Main menu</small><a class="f-link" href="#works">Work</a><a class="f-link" href="#about">About me</a></div>
-    <div class="f-col"><a class="f-link" href="#">Instagram ↗</a><a class="f-link" href="#">YouTube ↗</a><a class="f-link" href="#">TikTok ↗</a></div>
+    <div class="f-col"><a class="f-link" href="https://instagram.com/m715c" target="_blank" rel="noopener">Instagram ↗</a><a class="f-link" href="tel:0772887776">0772887776</a></div>
   </div>
   <div class="f-mid">
-    <div><small>Email me</small><a class="f-link" href="mailto:hello@mohammedali.studio">hello@mohammedali.studio</a></div>
+    <div><small>Email me</small><a class="f-link" href="mailto:mo4449328@gmail.com">mo4449328@gmail.com</a></div>
     <div>Cut by hand.<br>Coded with vibes.</div>
     <div class="r">Baghdad,<br>Iraq</div>
   </div>
@@ -463,8 +476,8 @@ footer{position:relative;background:var(--accent);color:var(--cream);overflow:hi
       <p class="c-para">or just say hello!</p>
     </div>
     <div class="c-right">
-      <small class="c-eh">Projects &amp; collaborations</small><a class="c-mail" href="mailto:hello@mohammedali.studio">hello@mohammedali.studio</a>
-      <small class="c-eh">WhatsApp</small><a class="c-mail" href="#">+964 ••• ••• ••••</a>
+      <small class="c-eh">Projects &amp; collaborations</small><a class="c-mail" href="mailto:mo4449328@gmail.com">mo4449328@gmail.com</a>
+      <small class="c-eh">Phone</small><a class="c-mail" href="tel:0772887776">0772887776</a>
     </div>
     <svg class="c-img" viewBox="0 0 300 380" aria-hidden="true">
       <g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
@@ -474,7 +487,7 @@ footer{position:relative;background:var(--accent);color:var(--cream);overflow:hi
         <path d="M110 380 L118 250 Q112 210 124 150 Q132 132 142 150 L146 230 L160 140 Q170 124 178 142 L176 240 Q196 236 206 254 Q214 300 190 340 L186 380Z" fill="#F98A5A"/>
       </g>
     </svg>
-    <div class="c-socials"><a class="c-social" href="#"><span>Instagram</span></a><a class="c-social" href="#"><span>YouTube</span></a></div>
+    <div class="c-socials"><a class="c-social" href="https://instagram.com/m715c" target="_blank" rel="noopener"><span>Instagram</span></a><a class="c-social" href="tel:0772887776"><span>Call me</span></a></div>
   </div>
 </div>
 
@@ -489,13 +502,15 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const isDesk=()=>innerWidth>=992;
 
 /* ================= content ================= */
+// Mohammed's own edits (vertical reels). Previews are short silent loops; clicking opens the full silent cut.
 const works=[
-  ["Nightdrive","Music video · Edit & grade","#3b2bff","N"],
-  ["Desert Run","Commercial · Edit","#ff7a2f","D"],
-  ["Pixel Café","Brand reel · Motion","#d63c6e","P"],
-  ["Vibe OS","Web app · Vibe coding","#1f4d3a","V"],
-  ["Street Kings","Sports · Edit & sound","#111","S"],
-  ["Bloom","Beauty ad · Shorts","#7a3bff","B"]
+  ["Surah Yusuf","Talking head · Motion graphics","#8a5a2b","S"],
+  ["Health Explainer","Explainer · Motion graphics","#1f8a8a","H"],
+  ["Imam al-Baqir","Documentary · Maps & motion","#6b4a2e","I"],
+  ["The Sources","Storytelling · Edit","#5a2b2b","T"],
+  ["Hidden Truth","Documentary · Edit & maps","#2b2b2b","H"],
+  ["Execution Square","History · Edit & motion","#1f2a5a","E"],
+  ["Martin Luther King","Biography · Motion graphics","#3b3b3b","M"]
 ];
 const services=[
   ["Video","editing","I shape raw footage into stories with rhythm, pacing and punch.","reel",52],
@@ -544,16 +559,15 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 const arrowSvg='<svg viewBox="0 0 10 10" fill="none"><path d="M1.5 8.5 8.5 1.5M3 1.3l5.5.2.2 5.5" stroke="#000" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const brush="M40 900 C 160 1060 300 980 300 860 C 300 640 -60 300 120 120 C 260 -20 420 520 560 460 C 700 400 520 80 660 30 C 760 0 700 600 700 1000";
 $('.grid').innerHTML=works.map(([t,c,col,k],i)=>`
- <div class="clip"><a class="card" href="#">
+ <div class="clip"><a class="card" href="video/work-${i+1}-full.mp4" data-full="video/work-${i+1}-full.mp4" aria-label="Play ${t}">
   <div class="card-img">
-    <img src="img/work-${i+1}.webp" alt="${t}, ${c}">
-    <svg class="card-fg" viewBox="0 0 728 1020" preserveAspectRatio="xMidYMid slice"><path d="${brush}"/></svg>
-    <svg class="card-hv" viewBox="0 0 728 1020" preserveAspectRatio="xMidYMid slice"><defs><mask id="m${i}" maskUnits="userSpaceOnUse" x="-300" y="-300" width="1328" height="1620"><path d="${brush}" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></mask></defs>
-      <image href="img/work-${(i+3)%6+1}.webp" x="0" y="0" width="728" height="1020" preserveAspectRatio="xMidYMid slice" mask="url(#m${i})"/></svg>
+    <video class="card-vid" muted loop playsinline preload="none" poster="video/work-${i+1}.jpg" data-src="video/work-${i+1}-preview.mp4" aria-hidden="true"></video>
+    <span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+    <svg class="card-fg" viewBox="0 0 728 1020" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${brush}"/></svg>
   </div>
   <div class="card-meta"><span class="card-ico" style="background:${col}">${k}</span><div><h3>${t}</h3><small>${c}</small></div><span class="card-arrow">${arrowSvg}</span></div>
  </a></div>`).join('');
-$('.show-track').innerHTML=works.map((_,i)=>`<div class="show-slide"><img src="img/work-${i+1}.webp" alt=""></div>`).join('');
+$('.show-track').innerHTML=works.map((_,i)=>`<div class="show-slide"><img src="video/work-${i+1}.jpg" alt="" loading="lazy"></div>`).join('');
 $('.svc-layers').innerHTML=services.map(([a,b,p,ic,x])=>`
  <div class="svc-layer"><div class="svc-block caps" style="left:${x}%"><span>${a}</span><span class="svc-icon">${icons[ic]}</span><span>${b}</span><div class="svc-para">${p}</div></div></div>`).join('');
 $('.t-stack').innerHTML=quotes.map(([h,p,n,r])=>`<div class="t-item"><div class="t-card"><h4>${h}</h4><div class="t-row"><div class="t-who"><div class="t-av"></div><b>${n}</b><small>${r}</small></div><p>${p}</p></div></div></div>`).join('');
@@ -651,20 +665,48 @@ gsap.to(['.band-bg','.band-mask'],{drawSVG:'0% 100%',duration:1.3,ease:'power2.o
 $$('.js-lines').forEach(h=>{const l=maskLines(h);gsap.from(l,{y:'115%',opacity:0,duration:.85,stagger:.12,ease:'back.out(1.4)',scrollTrigger:{trigger:h,start:'top 85%'}})});
 
 /* ================= projects: clip reveal + brush hover ================= */
-$$('.clip').forEach((m,i)=>{const card=$('.card',m);
-  gsap.set(m,{clipPath:'inset(42.5% 42.5% 42.5% 42.5%)',borderRadius:36,overflow:'hidden'});
-  gsap.set(card,{scale:1.45,rotationX:25,rotationY:i%2?16:-16,rotation:i%2?4:-4,transformPerspective:800,transformOrigin:'center center'});
-  gsap.timeline({scrollTrigger:{trigger:m,start:'top 85%',toggleActions:'play none none reverse',invalidateOnRefresh:true}})
-    .to(m,{clipPath:'inset(0% 0% 0% 0%)',borderRadius:0,duration:1.25,ease:'power3.out'},0)
-    .to(card,{scale:1,rotationX:0,rotationY:0,rotation:0,duration:1.25,ease:'power3.out'},0);
-  const fg=$('.card-fg path',card),mk=$('.card-hv mask path',card),ar=$('.card-arrow svg',card);
-  gsap.set([fg,mk],{drawSVG:'100% 100%',strokeWidth:0});
-  const tl=gsap.timeline({paused:true,defaults:{ease:'power1.inOut'}})
-    .to(fg,{drawSVG:'0% 100%',strokeWidth:1200,duration:.95},0)
-    .to(mk,{drawSVG:'0% 100%',strokeWidth:1200,duration:1.05},.35)
-    .to(ar,{rotation:-45,duration:.28,ease:'power2.out'},0).to(ar,{rotation:0,duration:.65,ease:'elastic.out(1.15,0.35)'},.28);
-  card.addEventListener('mouseenter',()=>tl.timeScale(1).play());card.addEventListener('mouseleave',()=>tl.timeScale(1.3).reverse());
+// touch screens (phones/tablets) have no hover, so the orange brush plays when the card scrolls into view
+const touch=matchMedia('(hover:none),(pointer:coarse)').matches;
+$$('.clip').forEach((m,i)=>{const card=$('.card',m),vid=$('.card-vid',card);
+  const fg=$('.card-fg path',card),ar=$('.card-arrow svg',card);
+  gsap.set(fg,{drawSVG:'0% 0%',strokeWidth:0});
+  // the orange brush: paints across the card, then lifts off the same way, revealing the video
+  const brushTl=()=>gsap.timeline({defaults:{ease:'power2.inOut'}})
+    .fromTo(fg,{drawSVG:'0% 0%',strokeWidth:0},{drawSVG:'0% 100%',strokeWidth:1200,duration:.6})
+    .to(fg,{drawSVG:'100% 100%',duration:.6,ease:'power2.inOut'},'+=.05')
+    .to(fg,{strokeWidth:0,duration:.2},'-=.15');
+  if(touch){
+    // phone: no flying clip transition; the card waits under the brush and is revealed as it lifts
+    gsap.set(vid,{opacity:0});
+    ScrollTrigger.create({trigger:m,start:'top 82%',onEnter:()=>{
+      const t=brushTl();t.set(vid,{opacity:1},.6);
+      gsap.fromTo(ar,{rotation:0},{keyframes:[{rotation:-45,duration:.28,ease:'power2.out'},{rotation:0,duration:.65,ease:'elastic.out(1.15,0.35)'}]})},
+      onLeaveBack:()=>gsap.set(vid,{opacity:0})});
+  }else{
+    gsap.set(m,{clipPath:'inset(42.5% 42.5% 42.5% 42.5%)',borderRadius:36,overflow:'hidden'});
+    gsap.set(card,{scale:1.45,rotationX:25,rotationY:i%2?16:-16,rotation:i%2?4:-4,transformPerspective:800,transformOrigin:'center center'});
+    gsap.timeline({scrollTrigger:{trigger:m,start:'top 85%',toggleActions:'play none none reverse',invalidateOnRefresh:true}})
+      .to(m,{clipPath:'inset(0% 0% 0% 0%)',borderRadius:0,duration:1.25,ease:'power3.out'},0)
+      .to(card,{scale:1,rotationX:0,rotationY:0,rotation:0,duration:1.25,ease:'power3.out'},0);
+    let busy=null;
+    card.addEventListener('mouseenter',()=>{if(busy&&busy.isActive())return;busy=brushTl();
+      gsap.fromTo(ar,{rotation:0},{keyframes:[{rotation:-45,duration:.28,ease:'power2.out'},{rotation:0,duration:.65,ease:'elastic.out(1.15,0.35)'}]})});
+  }
 });
+// videos only load and play while they are on screen, so the page stays fast
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+  if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{rootMargin:'150px 0px',threshold:.15});
+$$('.card-vid').forEach(v=>vio.observe(v));
+// clicking a work opens the full (silent) video
+(()=>{const box=document.createElement('div');box.className='vbox';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
+  box.innerHTML='<button class="vbox-x" aria-label="Close">✕&nbsp; Close</button><video class="vbox-v" controls playsinline muted></video>';
+  document.body.appendChild(box);const v=$('.vbox-v',box);
+  const open=src=>{v.src=src;box.classList.add('on');lenis.stop();gsap.fromTo(box,{opacity:0},{opacity:1,duration:.3});gsap.fromTo(v,{scale:.9,y:30},{scale:1,y:0,duration:.5,ease:'back.out(1.6)'});v.play().catch(()=>{})};
+  const close=()=>{gsap.to(box,{opacity:0,duration:.25,onComplete:()=>{box.classList.remove('on');v.pause();v.removeAttribute('src');v.load();lenis.start()}})};
+  $$('.card').forEach(c=>c.addEventListener('click',e=>{e.preventDefault();open(c.dataset.full)}));
+  box.addEventListener('click',e=>{if(e.target===box||e.target.closest('.vbox-x'))close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('on'))close()});
+})();
 (()=>{const end=$('.p-end'),lines=maskLines($('h2',end)),pills=$$('.pill',end),btn=$('.cta',end);
   gsap.set(lines,{y:'115%',opacity:0});preparePills(pills);gsap.set(btn,{opacity:0,scale:.4,y:20});
   const tl=gsap.timeline({paused:true}).timeScale(.75),tot=lines.length*.12+.5;
