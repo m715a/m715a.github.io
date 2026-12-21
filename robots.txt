@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://m715a.github.io/sitemap.xml
