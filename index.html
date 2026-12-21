@@ -20,7 +20,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohammed Ali","alternateName":"محمد علي","url":"https://m715a.github.io/","image":"https://m715a.github.io/og.jpg","jobTitle":"Video Editor & Vibe Coder","description":"Video editor and vibe coder: edits, reels, ads, motion graphics, color grading and websites built with AI.","address":{"@type":"PostalAddress","addressLocality":"Baghdad","addressCountry":"IQ"},"knowsAbout":["Video editing","Motion graphics","Color grading","Sound design","Vibe coding","Web design"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Darker+Grotesque:wght@700;800;900&family=Inter+Tight:wght@400;500;600&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Darker+Grotesque:wght@700;800;900&family=Inter+Tight:wght@400;500;600&family=Quicksand:wght@500&family=Pacifico&display=swap" rel="stylesheet">
 <style>
 /* Fonts: the original uses paid fonts (MD Nichrome by Mass-Driver, Neue Montreal by Pangram Pangram).
    Buy a licence, add @font-face rules for them, and their names already sit first in these stacks. */
@@ -51,8 +51,7 @@ img,svg{display:block}
 .loader-bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .loader-bg path{fill:none;stroke-linecap:round}
 .loader-logo{position:absolute;inset:0;display:grid;place-items:center}
-.loader-logo svg{width:min(72vw,780px);overflow:visible}
-.loader-word{font-family:var(--logo);font-weight:500;font-size:100px;fill:var(--accent)}
+.loader-logo svg{width:min(96vw,1100px);overflow:visible}
 
 /* ---------------- header ---------------- */
 .nav{position:fixed;inset:0 0 auto;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--g);pointer-events:none}
@@ -320,9 +319,25 @@ footer{position:relative;background:var(--accent);color:var(--cream);overflow:hi
     <path class="lb-p" d="M-120 420 C 260 120 620 980 980 640 C 1240 400 1420 520 1640 760" stroke="#F9E2E1" stroke-width="3000"/>
   </svg>
   <div class="loader-logo">
-    <svg viewBox="0 0 900 260">
-      <path class="ribbon" d="M-300 190 C 0 240 220 40 330 120 C 420 190 300 260 260 180 C 220 100 420 60 560 130 C 700 200 900 120 1200 60" fill="none" stroke="#FF5400" stroke-linecap="round"/>
-      <text class="loader-word" x="450" y="165" text-anchor="middle">MOHAMMED ALI</text>
+    <svg class="intro-svg" viewBox="0 0 1000 320" aria-label="Mohammed Ali">
+      <defs>
+        <!-- the pen: a wide line that runs through the letters in writing order and uncovers them -->
+        <mask id="writeMask" maskUnits="userSpaceOnUse" x="-2000" y="-600" width="5000" height="1600">
+          <path class="write-pen" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/>
+        </mask>
+      </defs>
+      <g class="intro-stage">
+        <!-- dotless "ı": the winking eye lands to become its dot -->
+        <text class="intro-name" x="560" y="222" mask="url(#writeMask)" font-family="Pacifico, cursive" font-size="118" fill="#FF5400">Mohammed Alı</text>
+        <g class="smile-move">
+          <g class="intro-smile" fill="none" stroke="#FF5400" stroke-width="17" stroke-linecap="round">
+            <circle class="is-eye is-eye-l" cx="445" cy="118" r="11" fill="#FF5400" stroke="none"/>
+            <circle class="is-eye is-eye-r" cx="505" cy="118" r="11" fill="#FF5400" stroke="none"/>
+            <path class="is-wink" d="M492 120 H 518" stroke-width="12" opacity="0"/>
+            <path class="is-mouth" d="M391 168 C 431 204 519 204 559 162"/>
+          </g>
+        </g>
+      </g>
     </svg>
   </div>
 </div>
@@ -482,9 +497,10 @@ footer{position:relative;background:var(--accent);color:var(--cream);overflow:hi
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
-gsap.registerPlugin(ScrollTrigger,SplitText,DrawSVGPlugin);
+gsap.registerPlugin(ScrollTrigger,SplitText,DrawSVGPlugin,MotionPathPlugin);
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const isDesk=()=>innerWidth>=992;
 
@@ -808,20 +824,85 @@ $$('.clip').forEach((m,i)=>{const card=$('.card',m);
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length>1&&!a.hasAttribute('data-contact')){e.preventDefault();lenis.scrollTo(h,{offset:-40,duration:1.6})}}));
 
 /* ================= loader ================= */
-(()=>{const loader=$('.loader'),o=$('.lb-o'),p=$('.lb-p'),rib=$('.ribbon'),word=$('.loader-word'),svg=word.ownerSVGElement;
-  gsap.set([o,p],{drawSVG:'0% 100%',strokeWidth:3000});gsap.set(rib,{drawSVG:'0% 0%',strokeWidth:0});
-  const flat=[];const txt=word.textContent;
-  for(let i=0;i<txt.length;i++){if(txt[i]===' ')continue;const b=word.getExtentOfChar(i);
-    const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('class','loader-word');t.setAttribute('x',b.x);t.setAttribute('y',165);t.textContent=txt[i];svg.appendChild(t);flat.push(t);
-    gsap.set(t,{scale:0,rotation:gsap.utils.random(-25,25),svgOrigin:`${b.x+b.width/2} ${b.y+b.height/2}`,stroke:'#FF5400',strokeWidth:6,strokeLinejoin:'round'})}
-  word.style.display='none';
-  const tl=gsap.timeline({delay:.25}).timeScale(1.25);
-  tl.to(rib,{strokeWidth:19,duration:1,ease:'power2.in'},0).to(rib,{drawSVG:'0% 7%',duration:.7,ease:'power2.in'},0)
-    .to(rib,{drawSVG:'40% 47%',duration:1.2,ease:'none'},.7).to(rib,{drawSVG:'100% 100%',duration:1.1,ease:'power2.inOut'},1.5)
-    .to(rib,{strokeWidth:0,duration:.5,ease:'power2.in'},2.05)
-    .to(flat,{scale:1,rotation:0,duration:.6,stagger:.07,ease:'back.out(3)'},1.7).to(flat,{strokeWidth:0,duration:.6,stagger:.07,ease:'power1.in'},1.7);
+(()=>{const loader=$('.loader'),o=$('.lb-o'),p=$('.lb-p');
+  gsap.set([o,p],{drawSVG:'0% 100%',strokeWidth:3000});
+  // 1. The smile grows from its centre, keeps widening slowly, and winks (unchanged, the part that was liked).
+  // 2. It never moves backwards: it shrinks into a pen, steps forward and up onto the first letter, then rides
+  //    over the name left to right while the name is uncovered behind it, letter by letter. The scene pans so
+  //    the finished name ends up centred.
+  // 3. At the "ı" of Ali the mouth melts into the writing and the winking eye drops in as the dot of the i.
+  // Every move is eased and continuous; nothing jitters.
+  const eyes=$$('.is-eye'),eyeL=$('.is-eye-l'),eyeR=$('.is-eye-r'),wink=$('.is-wink'),mouth=$('.is-mouth'),
+        smile=$('.intro-smile'),mover=$('.smile-move'),stage=$('.intro-stage'),txt=$('.intro-name'),pen=$('.write-pen');
+  gsap.set(eyes,{scale:0,transformOrigin:'50% 50%'});
+  gsap.set(mouth,{drawSVG:'50% 50%'});
+  gsap.set(wink,{scaleX:0,transformOrigin:'50% 50%'});
+  gsap.set(pen,{drawSVG:'0%'});
+  const tl=gsap.timeline({paused:true});
+
+  function build(){
+    const FS=118,BASE=222,N=txt.getNumberOfChars(),str=txt.textContent;
+    const tall=new Set(['M','h','d','A','l']),SL=.22;      // Pacifico leans right: tops sit further right
+    // where each letter is, and how high it reaches
+    const L=[];for(let i=0;i<N;i++){if(str[i]===' ')continue;const e=txt.getExtentOfChar(i);
+      const top=BASE-FS*(tall.has(str[i])?.8:.44);L.push({x0:e.x,x1:e.x+e.width,xm:e.x+e.width/2,top,ch:str[i]})}
+    // the pen line through the letters in writing order (a zigzag wide enough to uncover each one)
+    const lo=BASE+FS*.16;let d=`M ${L[0].x0-10} ${lo}`;
+    L.forEach(l=>{d+=` L ${l.xm+SL*(BASE-l.top)} ${l.top-6} L ${l.x1+4} ${lo}`});
+    pen.setAttribute('d',d);pen.setAttribute('stroke-width',FS*.62);gsap.set(pen,{drawSVG:'0%'});
+    // exact spot of the i-dot in this font: draw "i" and dotless "ı" on a canvas and take the difference
+    const last=L[L.length-1],cv=document.createElement('canvas'),S=2;cv.width=FS*2*S;cv.height=FS*2*S;
+    const c=cv.getContext('2d');c.scale(S,S);c.font=`${FS}px Pacifico`;c.textBaseline='alphabetic';
+    const by=FS*1.5;c.fillText('i',FS*.5,by);const a=c.getImageData(0,0,cv.width,cv.height).data;
+    c.clearRect(0,0,cv.width,cv.height);c.fillText('\u0131',FS*.5,by);const b=c.getImageData(0,0,cv.width,cv.height).data;
+    let sx=0,sy=0,n=0;for(let y=0;y<cv.height;y++)for(let x=0;x<cv.width;x++){const k=(y*cv.width+x)*4+3;if(a[k]>128&&b[k]<40){sx+=x;sy+=y;n++}}
+    const iStart=txt.getStartPositionOfChar(N-1).x;
+    const dot={x:iStart+(sx/n/S-FS*.5),y:BASE+(sy/n/S-by),r:Math.sqrt(n/Math.PI)/S};
+    const W=last.x1-L[0].x0,panTo=500-(L[0].x0+W/2),WRITE=2.6;
+    // measured at the moment writing starts, so the route begins exactly where the eye is
+    const eyeNow=()=>{const sb=eyeR.getBoundingClientRect(),pt=new DOMPoint(sb.x+sb.width/2,sb.y+sb.height/2).matrixTransform(stage.getScreenCTM().inverse());return pt};
+    tl.call(()=>{
+      const e0=eyeNow(),RIDE=62,route=[{x:0,y:0}];
+      // forward and up onto the first letter, then over every letter, ending just above the i-dot spot
+      L.forEach(l=>route.push({x:l.xm+SL*(BASE-l.top)-e0.x,y:l.top-RIDE-e0.y}));
+      route[route.length-1]={x:dot.x-e0.x,y:dot.y-70-e0.y};
+      writeTl(route).eventCallback('onComplete',introFinished);
+    },null,Math.max(1.9,tl.time()+.02));
+    function writeTl(route){return gsap.timeline()
+      // the smile becomes the pen: smaller and level, anchored on the eye so it never jumps
+      .to(smile,{scaleX:.78,scaleY:.78,rotation:0,svgOrigin:'505 118',duration:.55,ease:'power2.inOut'},0)
+      .to(mover,{motionPath:{path:route,curviness:1.1},duration:WRITE,ease:'power1.inOut'},.1)
+      .to(pen,{drawSVG:'100%',duration:WRITE,ease:'power1.inOut'},.1)
+      .to(stage,{x:panTo,duration:WRITE+.2,ease:'power1.inOut'},0)
+      .to(eyeL,{scale:0,duration:.35,ease:'power2.in'},WRITE-.3)
+      // landing: the mouth melts away and the winking eye drops in as the dot of the i
+      .add('land',WRITE+.1)
+      .to(mouth,{drawSVG:'100% 100%',opacity:0,duration:.3,ease:'power2.in'},'land')
+      .to(smile,{scaleX:dot.r/11,scaleY:dot.r/11,svgOrigin:'505 118',duration:.35,ease:'power2.inOut'},'land')
+      .to(mover,{y:'+=70',duration:.6,ease:'bounce.out'},'land+=.05')
+      // one soft spring of the whole name once the dot lands
+      .to(stage,{scale:1.035,svgOrigin:`${L[0].x0+W/2} 170`,duration:.18,ease:'power2.out'},'land+=.5')
+      .to(stage,{scale:1,svgOrigin:`${L[0].x0+W/2} 170`,duration:.8,ease:'elastic.out(1,0.45)'},'land+=.68')
+      .to({}, {duration:.2})}
+  }
+  let introFinished=()=>{};
+  tl.to(eyes,{scale:1,duration:.5,stagger:.07,ease:'back.out(2.2)'},.1)
+    .to(mouth,{drawSVG:'0% 100%',duration:.65,ease:'power3.out'},.15)
+    .to(smile,{scaleX:1.12,svgOrigin:'475 160',duration:1.25,ease:'sine.inOut'},.55)
+    .to(smile,{y:-5,duration:1.25,ease:'sine.inOut'},.55)
+    .add('wink',1.0)
+    .to(eyeR,{scaleY:0,duration:.12,ease:'power2.in'},'wink')
+    .to(wink,{opacity:1,scaleX:1,duration:.14,ease:'power2.out'},'wink+=.08')
+    .to(smile,{rotation:-4,svgOrigin:'475 160',duration:.3,ease:'sine.inOut'},'wink')
+    .to(wink,{opacity:0,scaleX:0,duration:.12,ease:'power2.in'},'wink+=.42')
+    .to(eyeR,{scaleY:1,duration:.2,ease:'back.out(2)'},'wink+=.5')
+    .to(smile,{rotation:0,svgOrigin:'475 160',duration:.35,ease:'sine.inOut'},'wink+=.45');
+  // the writing part needs the handwriting font loaded so letter positions are exact; the smile starts right away
+  tl.play();tl.addPause(1.9);
+  let built=false;const go2=()=>{if(built)return;built=true;tl.removePause(1.9);build();tl.play()};
+  (document.fonts&&document.fonts.load?document.fonts.load('118px Pacifico'):Promise.resolve()).then(go2,go2);setTimeout(go2,2500);
   let loaded=document.readyState==='complete',done=false,exited=false;
-  addEventListener('load',()=>{loaded=true;go()});tl.eventCallback('onComplete',()=>{done=true;go()});setTimeout(()=>{loaded=done=true;go()},7000);
+  addEventListener('load',()=>{loaded=true;go()});introFinished=()=>{done=true;go()};setTimeout(()=>{loaded=done=true;go()},9000);
   function go(){if(!(loaded&&done)||exited)return;exited=true;
     const D=.65;gsap.timeline({onComplete:()=>{loader.remove();lenis.start();ScrollTrigger.refresh()}})
       .to({}, {duration:.2})
